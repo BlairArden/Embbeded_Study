@@ -2,10 +2,12 @@
 
 #include <iostream>
 #include <utility>
+#include <limits>
 
 #include "CONSTRAIN.h"
 #include "file_io.h"
 #include "sequence_util.h"
+
 
 int banner() {
     std::string stars(43, '*');
@@ -29,7 +31,7 @@ int banner() {
         std::cout << stars << std::endl;
         std::cout << "请输入您的选择：";
         std::cin.clear();
-        std::cin.ignore();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     }
     return choice;
 }
